@@ -63,7 +63,7 @@
     {
       "id": "wzdrive",
       "name": "WZDrive",
-      "status": "Under review",
+      "status": "Accepted by ACM/IEEE HRI 2027, 24.8% acceptance rate",
       "paper_title": "Trajectory Prediction for Autonomous Driving in Road Construction Zones Using Human-in-the-Loop Driving Data",
       "title": "Learning driving trajectories in roadway work zones",
       "description": "Human-in-the-loop driving data and trajectory prediction in work zones. The dataset captures 1,183 trajectories from 33 drivers across six scenario conditions and three work-zone configurations.",
