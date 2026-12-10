@@ -10,7 +10,7 @@
   <meta property="og:url" content="https://shuo9898-zs.github.io/wzdrive/">
   <link rel="canonical" href="https://shuo9898-zs.github.io/wzdrive/">
   <title>Ego-Trajectory Prediction for Autonomous Driving in Roadway Work Zones Using Multimodal Human-Driving Data</title>
-  <link rel="stylesheet" href="style.css?v=13">
+  <link rel="stylesheet" href="style.css?v=14">
   <script src="site.js?v=1" defer></script>
 </head>
 <body id="top">
@@ -67,7 +67,8 @@
           <div><dt>Fatal crashes</dt><dd>763</dd></div>
           <div><dt>People killed</dt><dd>850</dd></div>
         </dl>
-        <p class="sources"><a href="https://www.volpe.dot.gov/news/enhanced-work-zone-data-exchange-program-improves-roadway-safety">U.S. DOT Volpe Center</a> · <a href="https://www.itskrs.its.dot.gov/decision-support/workzone-datastory">NHTSA FARS</a></p>
+        <p class="safety-trend">Fatal crashes rose <strong>25.5%</strong> from 2014 to 2024 (608 to 763).</p>
+        <p class="sources"><a href="https://www.volpe.dot.gov/news/enhanced-work-zone-data-exchange-program-improves-roadway-safety">U.S. DOT Volpe Center</a> · <a href="https://www.itskrs.its.dot.gov/decision-support/workzone-datastory">NHTSA FARS</a> · <a href="https://highways.dot.gov/media/91816#page=7">FHWA (2014)</a></p>
       </aside>
     </section>
 
@@ -92,12 +93,13 @@
               <button type="button" data-view="ui" aria-controls="view-ui" aria-pressed="false">Merged UI</button>
             </div>
             <div class="scene-views">
-              <figure id="view-trajectory" data-panel="trajectory">
-                <img src="assets/trajectory-preview.png" loading="lazy" width="1280" height="720" alt="Top-down ego trajectory in meters. The solid line reaches the prediction anchor and the dashed line follows the recorded future between lane centerlines.">
-                <figcaption class="trajectory-legend">
-                  <span class="history-key">Observed history</span>
-                  <span class="anchor-key">Prediction anchor</span>
-                  <span class="future-key">Recorded future</span>
+              <figure class="paper-trajectory" id="view-trajectory" data-panel="trajectory">
+                <a href="assets/trajectory-preview.png?v=2" aria-label="Open the full-size trajectory figure" target="_blank" rel="noopener">
+                  <img src="assets/trajectory-preview.png?v=2" loading="lazy" width="2200" height="548" alt="Five trajectory plots from the paper show observed histories, ground-truth futures, and best-of-six predictions, with work-zone and worker markers.">
+                </a>
+                <figcaption>
+                  <span>Selected high-error cases. Best of six by ground-truth ADE.</span>
+                  <a href="assets/trajectory-preview.png?v=2" target="_blank" rel="noopener">Full-size figure</a>
                 </figcaption>
               </figure>
               <figure id="view-front" data-panel="front"><img src="assets/front.png" loading="lazy" width="640" height="360" alt="Simulated road and traffic ahead of the car"><figcaption>Front camera</figcaption></figure>
@@ -110,7 +112,7 @@
           </div>
           <div class="dataset-notes">
             <h3>Multimodal trajectory prediction</h3>
-            <p>Predict the next 5 seconds from driving history and scene cues. All views come from the same sample.</p>
+            <p>Predict the next 5 seconds from driving history and scene cues.</p>
             <p class="split-note"><strong>Train</strong> 22,540 · <strong>Validation</strong> 2,119 · <strong>Test</strong> 2,233</p>
             <a class="text-link" href="https://huggingface.co/datasets/shuoz/WZDrive/blob/main/preview/preview_manifest.json">Media preview provenance</a>
           </div>
