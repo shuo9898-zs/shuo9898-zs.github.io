@@ -80,12 +80,13 @@ img, video { display: block; max-width: 100%; height: auto; }
 }
 .hero-film figcaption span:last-child { padding-right: 0.15rem; }
 .project-identity { max-width: 58rem; margin: clamp(1.45rem, 3.25vw, 2.7rem) auto 0; text-align: center; }
-.hero h1 { font-size: clamp(2rem, 4.35vw, 3.65rem); font-weight: 740; line-height: 1.1; letter-spacing: -0.05em; }
+.project-name { color: var(--accent); font-size: clamp(1.05rem, 2vw, 1.55rem); font-weight: 750; margin-bottom: 0.4rem; }
+.hero h1 { font-size: clamp(1.75rem, 3.65vw, 3.05rem); font-weight: 740; line-height: 1.13; letter-spacing: -0.045em; }
 .authors { margin-top: 1.05rem; line-height: 1.6; font-weight: 620; }
 .authors sup { color: var(--accent); }
 .affiliation { color: var(--muted); font-size: 0.9rem; margin-top: 0.25rem; }
 .affiliation span[aria-hidden] { margin-inline: 0.15rem; }
-.release-links, .extra-links { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.35rem; }
+.release-links { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.35rem; }
 .release-links { justify-content: center; }
 .button {
   display: inline-flex;
@@ -125,17 +126,13 @@ img, video { display: block; max-width: 100%; height: auto; }
   border-radius: var(--radius);
   padding: clamp(1.2rem, 3vw, 2rem);
 }
-.safety-panel h3, .comparison-title { font-weight: 720; font-size: 1rem; }
+.safety-panel h3 { font-weight: 720; font-size: 1rem; }
 .headline-stat { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.65rem; margin: 0.5rem 0 1.05rem; }
 .headline-stat strong { display: block; font-size: clamp(2.4rem, 5.2vw, 4rem); letter-spacing: -0.075em; line-height: 1.14; color: var(--accent); }
 .headline-stat span { color: var(--muted); }
-.crash-bars { display: grid; gap: 0.3rem; margin-top: 0.45rem; }
-.crash-bars > div { display: grid; grid-template-columns: 2.75rem 1fr; align-items: center; gap: 0.5rem; }
-.crash-bars dt { color: var(--muted); font-size: 0.875rem; }
-.crash-bars dd { display: grid; grid-template-columns: 1fr 2.25rem; align-items: center; gap: 0.45rem; font-size: 0.95rem; }
-.bar { display: block; height: 0.63rem; border-radius: 2px; }
-.bar-2013 { width: 65.3%; background: #cebee0; }
-.bar-2022 { width: 100%; background: #ac91cb; }
+.safety-counts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.85rem; padding-top: 0.75rem; border-top: 1px solid var(--edge); }
+.safety-counts dt { color: var(--muted); font-size: 0.9rem; }
+.safety-counts dd { color: var(--accent); font-size: 1.55rem; font-weight: 700; line-height: 1.3; }
 .sources { margin-top: 1rem; color: var(--muted); font-size: 0.875rem; }
 
 .dataset { background: var(--panel); border-block: 1px solid var(--line); }
@@ -150,7 +147,7 @@ img, video { display: block; max-width: 100%; height: auto; }
 .scenario-group ul { display: flex; flex-wrap: wrap; gap: 0.45rem 0.65rem; list-style: none; padding: 0; margin: 0.55rem 0 0; }
 .scenario-group li { display: inline-flex; align-items: baseline; gap: 0.45rem; border-radius: 5px; background: #efe7f7; padding: 0.21rem 0.55rem; font-size: 0.9rem; line-height: 1.4; }
 .scenario-group li span { color: var(--accent); font-weight: 740; }
-.dataset-body { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.6fr); gap: clamp(1.85rem, 4.7vw, 4rem); align-items: center; margin-top: 2.5rem; }
+.dataset-body { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 0.85fr); gap: clamp(1.75rem, 4.7vw, 4rem); align-items: center; margin-top: 1.5rem; }
 .dataset-notes h3 { font-size: clamp(1.35rem, 3vw, 2rem); letter-spacing: -0.04em; line-height: 1.15; }
 .dataset-notes p { margin-top: 0.7rem; color: var(--muted); }
 .dataset-notes .split-note { font-size: 0.9rem; margin-block: 1rem 0.45rem; }
@@ -181,6 +178,11 @@ img, video { display: block; max-width: 100%; height: auto; }
 .scene-viewer.is-interactive .scene-views { grid-template-columns: 1fr; }
 .scene-views img { width: 100%; aspect-ratio: 16 / 9; object-fit: contain; background: var(--panel); border-radius: 7px; }
 .scene-views figcaption { color: var(--muted); margin: 0.35rem 0.15rem 0.05rem; font-size: 0.875rem; }
+.trajectory-legend { display: flex; flex-wrap: wrap; gap: 0.3rem 0.9rem; }
+.trajectory-legend span { display: inline-flex; align-items: center; gap: 0.36rem; }
+.trajectory-legend span::before { content: ""; display: inline-block; width: 1.05rem; border-top: 2px solid #533a73; }
+.trajectory-legend .anchor-key::before { width: 0.55rem; height: 0.55rem; border: 2px solid #533a73; border-radius: 50%; }
+.trajectory-legend .future-key::before { border-top: 2px dashed #9462bf; }
 
 .table-block { margin-top: 2.15rem; }
 .table-block h3 { font-size: clamp(1.15rem, 2.4vw, 1.55rem); line-height: 1.25; letter-spacing: -0.035em; margin-bottom: 0.65rem; }
@@ -201,11 +203,7 @@ tbody .ours { background: #efe5f7; color: #513c67; }
 .delta.increase { color: #8e3d23; }
 .table-note { font-size: 0.9rem; color: var(--muted); margin-top: 0.65rem; max-width: 65rem; }
 
-.extras { background: var(--panel); border-block: 1px solid var(--line); }
-.walkthrough { margin-top: 1.5rem; max-width: 54rem; background: #fcf9ff; border: 1px solid var(--edge); border-radius: var(--radius); padding: 0.85rem 1rem; }
-.walkthrough summary { color: var(--accent); cursor: pointer; font-weight: 690; }
-.walkthrough summary span { color: var(--muted); font-size: 0.875rem; font-weight: 560; margin-left: 0.35rem; }
-.walkthrough video { margin-top: 0.85rem; width: 100%; aspect-ratio: 16 / 9; background: var(--panel); border-radius: 7px; }
+.citation { border-top: 1px solid var(--line); }
 .citation-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; }
 .citation pre {
   overflow-x: auto;
@@ -234,7 +232,7 @@ tbody .ours { background: #efe5f7; color: #513c67; }
   .masthead nav { gap: 0.1rem 0.75rem; }
   .masthead nav a { min-height: 2.15rem; font-size: 0.875rem; }
   .hero { padding-block: 1.25rem 2.35rem; }
-  .hero h1 { font-size: clamp(1.78rem, 7.6vw, 2.6rem); }
+  .hero h1 { font-size: clamp(1.55rem, 6.9vw, 2.35rem); }
   .film-frame { padding: 0.32rem; }
   .release-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .problem { grid-template-columns: 1fr; gap: 1.45rem; }

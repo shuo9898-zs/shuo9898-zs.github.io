@@ -6,11 +6,11 @@
   <meta name="description" content="WZDrive is a human-in-the-loop driving dataset and baseline benchmark for ego-trajectory prediction in roadway work zones.">
   <meta property="og:title" content="Ego-Trajectory Prediction for Autonomous Driving in Roadway Work Zones Using Multimodal Human-Driving Data">
   <meta property="og:description" content="Explore the WZDrive study, simulator demo, open data, and paper results.">
-  <meta property="og:image" content="https://shuo9898-zs.github.io/wzdrive/assets/full-demo-poster.jpg">
+  <meta property="og:image" content="https://shuo9898-zs.github.io/wzdrive/assets/poster.jpg">
   <meta property="og:url" content="https://shuo9898-zs.github.io/wzdrive/">
   <link rel="canonical" href="https://shuo9898-zs.github.io/wzdrive/">
   <title>Ego-Trajectory Prediction for Autonomous Driving in Roadway Work Zones Using Multimodal Human-Driving Data</title>
-  <link rel="stylesheet" href="style.css?v=11">
+  <link rel="stylesheet" href="style.css?v=12">
   <script src="site.js?v=1" defer></script>
 </head>
 <body id="top">
@@ -32,7 +32,7 @@
       <div class="wrap hero-content">
         <figure class="hero-film">
           <div class="film-frame">
-            <video controls playsinline preload="metadata" width="1280" height="720" poster="assets/full-demo-poster.jpg" aria-label="Full WZDrive project demonstration, 82 seconds, silent">
+            <video controls playsinline preload="metadata" width="1280" height="720" poster="assets/poster.jpg" aria-label="Full WZDrive project demonstration, 82 seconds, silent">
               <source src="assets/demo-web.mp4" type="video/mp4">
               <a href="assets/demo-web.mp4">Download the full demonstration</a>.
             </video>
@@ -40,6 +40,7 @@
           <figcaption><span>Full project demo</span><span>1:22</span></figcaption>
         </figure>
         <div class="project-identity">
+          <p class="project-name">WZDrive</p>
           <h1 id="project-title">Ego-Trajectory Prediction for Autonomous Driving in Roadway Work Zones Using Multimodal Human-Driving Data</h1>
           <p class="authors"><a href="https://shuo9898-zs.github.io/">Shuo Zhang</a><sup>*</sup>, Aman Sunesh<sup>*</sup>, Semiha Ergan, Kaan Ozbay</p>
           <p class="affiliation">New York University <span aria-hidden="true">·</span> <span class="contribution">* Equal contribution</span></p>
@@ -55,19 +56,18 @@
 
     <section class="section problem wrap" id="problem" aria-labelledby="problem-title">
       <div class="problem-copy">
-        <h2 id="problem-title">Why work zones are hard to predict</h2>
-        <p class="lead">Lane closures, workers, and nearby traffic change when drivers slow down, yield, or merge.</p>
-        <p>These encounters are scarce in trajectory datasets. WZDrive records driver responses in a controlled simulator.</p>
+        <h2 id="problem-title">Why work zones</h2>
+        <p class="lead">Temporary lane shifts and workers near moving traffic create dangerous encounters.</p>
+        <p>These encounters are hard to capture and unsafe to stage on public roads. WZDrive records driver responses in a controlled simulator.</p>
       </div>
       <aside class="safety-panel" aria-label="U.S. work-zone safety statistics">
-        <h3>U.S. work-zone safety</h3>
-        <p class="headline-stat"><strong>96,000</strong><span>estimated crashes in 2022</span></p>
-        <p class="comparison-title">Fatal work-zone crashes</p>
-        <dl class="crash-bars">
-          <div><dt>2013</dt><dd><span class="bar bar-2013" aria-hidden="true"></span><strong>536</strong></dd></div>
-          <div><dt>2022</dt><dd><span class="bar bar-2022" aria-hidden="true"></span><strong>821</strong></dd></div>
+        <h3>U.S. work-zone crashes in 2024</h3>
+        <p class="headline-stat"><strong>113,000</strong><span>estimated crashes</span></p>
+        <dl class="safety-counts">
+          <div><dt>Fatal crashes</dt><dd>763</dd></div>
+          <div><dt>People killed</dt><dd>850</dd></div>
         </dl>
-        <p class="sources"><a href="https://www.cdc.gov/niosh/motor-vehicle/highway/">CDC / NIOSH</a> · FARS via FHWA (<a href="https://highways.dot.gov/media/91816#page=7">2013</a>, <a href="https://ops-dr.fhwa.dot.gov/wz/resources/facts_stats.htm">2022</a>)</p>
+        <p class="sources"><a href="https://www.volpe.dot.gov/news/enhanced-work-zone-data-exchange-program-improves-roadway-safety">U.S. DOT Volpe Center</a> · <a href="https://www.itskrs.its.dot.gov/decision-support/workzone-datastory">NHTSA FARS</a></p>
       </aside>
     </section>
 
@@ -80,6 +80,42 @@
           </div>
           <a class="button light" href="https://huggingface.co/datasets/shuoz/WZDrive">Browse the dataset</a>
         </header>
+        <div class="dataset-body">
+          <div class="scene-viewer" data-scene-viewer>
+            <div class="view-switcher" role="group" aria-label="Choose a recorded view" hidden>
+              <button type="button" data-view="trajectory" aria-controls="view-trajectory" aria-pressed="true">Trajectory</button>
+              <button type="button" data-view="front" aria-controls="view-front" aria-pressed="false">Front</button>
+              <button type="button" data-view="left" aria-controls="view-left" aria-pressed="false">Left</button>
+              <button type="button" data-view="right" aria-controls="view-right" aria-pressed="false">Right</button>
+              <button type="button" data-view="rear" aria-controls="view-rear" aria-pressed="false">Rear</button>
+              <button type="button" data-view="segmentation" aria-controls="view-segmentation" aria-pressed="false">Segmentation</button>
+              <button type="button" data-view="ui" aria-controls="view-ui" aria-pressed="false">Merged UI</button>
+            </div>
+            <div class="scene-views">
+              <figure id="view-trajectory" data-panel="trajectory">
+                <img src="assets/trajectory-preview.png" loading="lazy" width="1280" height="720" alt="Top-down ego trajectory in meters. The solid line reaches the prediction anchor and the dashed line follows the recorded future between lane centerlines.">
+                <figcaption class="trajectory-legend">
+                  <span class="history-key">Observed history</span>
+                  <span class="anchor-key">Prediction anchor</span>
+                  <span class="future-key">Recorded future</span>
+                </figcaption>
+              </figure>
+              <figure id="view-front" data-panel="front"><img src="assets/front.png" loading="lazy" width="640" height="360" alt="Simulated road and traffic ahead of the car"><figcaption>Front camera</figcaption></figure>
+              <figure id="view-left" data-panel="left"><img src="assets/left.png" loading="lazy" width="640" height="360" alt="Simulated street along the left side of the car"><figcaption>Left camera</figcaption></figure>
+              <figure id="view-right" data-panel="right"><img src="assets/right.png" loading="lazy" width="640" height="360" alt="Simulated street along the right side of the car"><figcaption>Right camera</figcaption></figure>
+              <figure id="view-rear" data-panel="rear"><img src="assets/back.png" loading="lazy" width="640" height="360" alt="Simulated road behind the car"><figcaption>Rear camera</figcaption></figure>
+              <figure id="view-segmentation" data-panel="segmentation"><img src="assets/segmentation_color.png" loading="lazy" width="384" height="216" alt="Color segmentation of the road and surroundings"><figcaption>Color segmentation</figcaption></figure>
+              <figure id="view-ui" data-panel="ui"><img src="assets/merged_ui.jpg" loading="lazy" width="384" height="216" alt="Driving UI with a rear-view inset and a green gaze marker"><figcaption>Merged driving UI with gaze</figcaption></figure>
+            </div>
+          </div>
+          <div class="dataset-notes">
+            <h3>Multimodal trajectory prediction</h3>
+            <p>Predict the next 5 seconds from driving history and scene cues. All views come from the same sample.</p>
+            <p class="split-note"><strong>Train</strong> 22,540 · <strong>Validation</strong> 2,119 · <strong>Test</strong> 2,233</p>
+            <a class="text-link" href="https://huggingface.co/datasets/shuoz/WZDrive/blob/main/preview/preview_manifest.json">Media preview provenance</a>
+          </div>
+        </div>
+
         <dl class="dataset-stats" aria-label="Dataset statistics">
           <div><dt>Drivers</dt><dd>33</dd></div>
           <div><dt>Work-zone encounters</dt><dd>1,183</dd></div>
@@ -100,32 +136,6 @@
               <li><span>S5</span> Nighttime</li>
               <li><span>S6</span> Truck involvement</li>
             </ul>
-          </div>
-        </div>
-        <div class="dataset-body">
-          <div class="dataset-notes">
-            <h3>Explore one recorded window</h3>
-            <p>Four camera views, segmentation, and a driving overlay with gaze.</p>
-            <p class="split-note"><strong>Train</strong> 22,540 · <strong>Validation</strong> 2,119 · <strong>Test</strong> 2,233</p>
-            <a class="text-link" href="https://huggingface.co/datasets/shuoz/WZDrive/blob/main/preview/preview_manifest.json">Preview provenance</a>
-          </div>
-          <div class="scene-viewer" data-scene-viewer>
-            <div class="view-switcher" role="group" aria-label="Choose a recorded view" hidden>
-              <button type="button" data-view="front" aria-controls="view-front" aria-pressed="true">Front</button>
-              <button type="button" data-view="left" aria-controls="view-left" aria-pressed="false">Left</button>
-              <button type="button" data-view="right" aria-controls="view-right" aria-pressed="false">Right</button>
-              <button type="button" data-view="rear" aria-controls="view-rear" aria-pressed="false">Rear</button>
-              <button type="button" data-view="segmentation" aria-controls="view-segmentation" aria-pressed="false">Segmentation</button>
-              <button type="button" data-view="ui" aria-controls="view-ui" aria-pressed="false">Merged UI</button>
-            </div>
-            <div class="scene-views">
-              <figure id="view-front" data-panel="front"><img src="assets/front.png" loading="lazy" width="640" height="360" alt="Simulated road and traffic ahead of the car"><figcaption>Front camera</figcaption></figure>
-              <figure id="view-left" data-panel="left"><img src="assets/left.png" loading="lazy" width="640" height="360" alt="Simulated street along the left side of the car"><figcaption>Left camera</figcaption></figure>
-              <figure id="view-right" data-panel="right"><img src="assets/right.png" loading="lazy" width="640" height="360" alt="Simulated street along the right side of the car"><figcaption>Right camera</figcaption></figure>
-              <figure id="view-rear" data-panel="rear"><img src="assets/back.png" loading="lazy" width="640" height="360" alt="Simulated road behind the car"><figcaption>Rear camera</figcaption></figure>
-              <figure id="view-segmentation" data-panel="segmentation"><img src="assets/segmentation_color.png" loading="lazy" width="384" height="216" alt="Color segmentation of the road and surroundings"><figcaption>Color segmentation</figcaption></figure>
-              <figure id="view-ui" data-panel="ui"><img src="assets/merged_ui.jpg" loading="lazy" width="384" height="216" alt="Driving UI with a rear-view inset and a green gaze marker"><figcaption>Merged driving UI with gaze</figcaption></figure>
-            </div>
           </div>
         </div>
       </div>
@@ -179,23 +189,6 @@
         </div>
         <p class="table-note">Errors are in meters. Percentages compare each model’s With WZ and Without WZ results. WZDrive reports mean ± SD across three seeds.</p>
         <p class="table-note">WZDrive reduces minADE<sub>6</sub> by 7.18% (LAformer with WZ) and minFDE<sub>6</sub> by 13.18% (DeMo without WZ).</p>
-      </div>
-    </section>
-
-    <section class="section extras" aria-labelledby="extras-title">
-      <div class="wrap">
-        <h2 id="extras-title">Explore the release</h2>
-        <div class="extra-links">
-          <a class="button light" href="https://github.com/shuo9898-zs/WZDrive/blob/main/docs/REPRODUCIBILITY.md">Reproduction guide</a>
-          <a class="button light" href="https://github.com/shuo9898-zs/WZDrive/blob/main/.agents/skills/wzdrive/SKILL.md">Agent skill</a>
-          <a class="button light" href="https://huggingface.co/datasets/shuoz/WZDrive/blob/main/tools/docker/README.md">Docker download tools</a>
-        </div>
-        <details class="walkthrough">
-          <summary>Short project preview <span>0:11</span></summary>
-          <video controls playsinline preload="none" width="1920" height="1080" poster="assets/preview-poster.jpg" aria-label="Short WZDrive project preview, 11 seconds, silent">
-            <source src="assets/preview-11s.mp4" type="video/mp4">
-          </video>
-        </details>
       </div>
     </section>
 
