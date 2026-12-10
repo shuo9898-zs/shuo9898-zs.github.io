@@ -3,99 +3,203 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="WZDrive: human-in-the-loop driving data for ego-trajectory prediction in roadway work zones. Explore the demo, dataset statistics, and results.">
+  <meta name="description" content="WZDrive is a human-in-the-loop driving dataset and baseline benchmark for ego-trajectory prediction in roadway work zones.">
+  <meta property="og:title" content="WZDrive | Trajectory Prediction in Roadway Work Zones">
+  <meta property="og:description" content="Explore the WZDrive study, simulator demo, open data, and paper results.">
+  <meta property="og:image" content="https://shuo9898-zs.github.io/wzdrive/assets/preview-poster.jpg">
+  <meta property="og:url" content="https://shuo9898-zs.github.io/wzdrive/">
   <link rel="canonical" href="https://shuo9898-zs.github.io/wzdrive/">
   <title>WZDrive | Trajectory Prediction in Roadway Work Zones</title>
-  <link rel="stylesheet" href="style.css?v=9">
+  <link rel="stylesheet" href="style.css?v=10">
+  <script src="site.js?v=1" defer></script>
 </head>
-<body>
-  <main class="page">
-    <header class="project-header" id="top">
-      <h1>WZDrive</h1>
-      <p class="subtitle">Human-in-the-loop driving data for<br class="desktop-break"> trajectory prediction in roadway work zones</p>
-      <div class="resource-links" aria-label="Project resources">
-        <a href="https://arxiv.org/abs/2610.12747" target="_blank" rel="noopener noreferrer" aria-label="Read the WZDrive paper on arXiv">Paper</a>
-        <a href="https://anonymous.4open.science/r/WZDrive-2AB7/" target="_blank" rel="noopener noreferrer">Code</a>
-        <a href="https://anonymous.4open.science/r/WZDrive-2AB7/data/sample_manifest.json" target="_blank" rel="noopener noreferrer" aria-label="Data sample manifest">Data</a>
-      </div>
-    </header>
+<body id="top">
+  <a class="skip-link" href="#content">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap masthead">
+      <a class="wordmark" href="#top">WZDrive</a>
+      <nav aria-label="On this page">
+        <a href="#problem">Why work zones</a>
+        <a href="#data">Dataset</a>
+        <a href="#results">Results</a>
+        <a href="#cite">Cite</a>
+      </nav>
+    </div>
+  </header>
 
-    <section class="project-section" id="demo" aria-labelledby="demo-heading">
-      <div class="section-heading"><span class="number">01</span><div><h2 id="demo-heading">Demo</h2><p>Work-zone scenes, recorded signals, and trajectory prediction.</p></div></div>
-      <figure class="demo-media">
-        <video controls playsinline preload="metadata" poster="assets/poster.jpg" aria-label="WZDrive project demonstration, 82 seconds, silent">
-          <source src="assets/demo-web.mp4" type="video/mp4">
-          Your browser does not support HTML video.
-        </video>
-        <figcaption>WZDrive demo · 82 seconds</figcaption>
-      </figure>
+  <main id="content">
+    <section class="hero" id="demo" aria-labelledby="project-title">
+      <div class="wrap hero-grid">
+        <figure class="hero-film">
+          <div class="film-frame">
+            <video controls playsinline preload="metadata" width="1920" height="1080" poster="assets/preview-poster.jpg" aria-label="WZDrive project preview, 11 seconds, silent">
+              <source src="assets/preview-11s.mp4" type="video/mp4">
+              <a href="assets/preview-11s.mp4">Download the project preview</a>.
+            </video>
+          </div>
+          <figcaption><span>WZDrive project preview</span><span>0:11</span></figcaption>
+        </figure>
+        <div class="project-identity">
+          <h1 id="project-title">WZDrive</h1>
+          <p class="paper-title">Trajectory Prediction for Autonomous Driving in Road Construction Zones Using Human-in-the-Loop Driving Data</p>
+          <p class="authors">Shuo Zhang<sup>*</sup>, Aman Sunesh<sup>*</sup>, Semiha Ergan, Kaan Ozbay</p>
+          <p class="affiliation">New York University <span aria-hidden="true">·</span> <span class="contribution">* Equal contribution</span></p>
+          <div class="release-links" aria-label="Paper and research artifacts">
+            <a class="button primary" href="https://arxiv.org/abs/2610.12747">Read the paper</a>
+            <a class="button" href="https://github.com/shuo9898-zs/WZDrive">GitHub</a>
+            <a class="button" href="https://huggingface.co/datasets/shuoz/WZDrive">Dataset</a>
+            <a class="button" href="https://huggingface.co/shuoz/WZDrive-checkpoints">Checkpoints</a>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <section class="project-section" id="data" aria-labelledby="data-heading">
-      <div class="section-heading"><span class="number">02</span><div><h2 id="data-heading">Dataset at a glance</h2><p class="data-intro"><strong>Driving-trajectory data from roadway work zones remain scarce.</strong><br>Safety-critical encounters cannot be staged safely on real roads, so we use a human-in-the-loop simulation.</p></div></div>
-      <div class="data-stats" aria-label="Dataset statistics">
-        <div><strong>33</strong><span>drivers</span></div>
-        <div><strong>1,183</strong><span>unique trajectories</span></div>
-        <div><strong>≈3.7 h</strong><span>trajectory coverage</span></div>
-        <div><strong class="text-stat">nuScenes-style</strong><span>scene and agent organization</span></div>
+    <section class="section problem wrap" id="problem" aria-labelledby="problem-title">
+      <div class="problem-copy">
+        <h2 id="problem-title">Why work zones are hard to predict</h2>
+        <p class="lead">Temporary lane closures change where a vehicle can go. Signs, cones, construction equipment, and workers also change when a driver needs to slow down, yield, or merge.</p>
+        <p>Those decisions depend on nearby traffic and work-zone geometry. Common trajectory datasets offer limited coverage of these encounters, and staging hazardous situations on public roads can put people at risk. WZDrive uses a human-in-the-loop simulator to record how drivers respond under controlled conditions.</p>
       </div>
-      <p class="section-note">Three work-zone configurations across six scenario conditions.</p>
-      <p class="section-note"><a href="https://arxiv.org/abs/1903.11027" target="_blank" rel="noopener noreferrer">nuScenes</a>: <strong>1,000 distinct 20-second driving scenes (≈5.5 h)</strong>, each with an ego-vehicle trajectory.</p>
-      <p class="section-note">Data collection platform: <a href="https://shuo9898-zs.github.io/duoroad/" target="_blank" rel="noopener noreferrer">DuoRoad</a></p>
+      <aside class="safety-panel" aria-label="U.S. work-zone safety statistics">
+        <h3>U.S. work-zone safety</h3>
+        <p class="headline-stat"><strong>96,000</strong><span>estimated crashes in 2022</span></p>
+        <p class="comparison-title">Fatal work-zone crashes</p>
+        <dl class="crash-bars">
+          <div><dt>2013</dt><dd><span class="bar bar-2013" aria-hidden="true"></span><strong>536</strong></dd></div>
+          <div><dt>2022</dt><dd><span class="bar bar-2022" aria-hidden="true"></span><strong>821</strong></dd></div>
+        </dl>
+        <p class="sources"><a href="https://www.cdc.gov/niosh/motor-vehicle/highway/">CDC / NIOSH</a> · FARS via FHWA (<a href="https://highways.dot.gov/media/91816#page=7">2013</a>, <a href="https://ops-dr.fhwa.dot.gov/wz/resources/facts_stats.htm">2022</a>)</p>
+      </aside>
     </section>
 
-    <section class="project-section" id="results" aria-labelledby="results-heading">
-      <div class="section-heading"><span class="number">03</span><div><h2 id="results-heading">Results</h2><p>Two-second observation and five-second prediction at 5 Hz. Errors are in meters; lower is better.</p></div></div>
+    <section class="section dataset" id="data" aria-labelledby="data-title">
+      <div class="wrap">
+        <header class="section-head">
+          <div>
+            <h2 id="data-title">Dataset at a glance</h2>
+            <p class="lead">WZDrive-Data captures how people drive through three work-zone configurations across six scenario conditions in the <a href="https://shuo9898-zs.github.io/duoroad/">DuoRoad simulator</a>.</p>
+          </div>
+          <a class="button light" href="https://huggingface.co/datasets/shuoz/WZDrive">Browse the dataset</a>
+        </header>
+        <dl class="dataset-stats" aria-label="Dataset statistics">
+          <div><dt>Drivers</dt><dd>33</dd></div>
+          <div><dt>Work-zone encounters</dt><dd>1,183</dd></div>
+          <div><dt>Trajectory coverage</dt><dd>≈3.7 h</dd></div>
+          <div><dt>Prediction windows</dt><dd>26,892</dd></div>
+        </dl>
+        <div class="dataset-body">
+          <div class="dataset-notes">
+            <h3>Explore one recorded window</h3>
+            <p>Four camera views, semantic segmentation, and the driving UI show the same observation window. The green marker on the merged UI shows driver gaze.</p>
+            <p>The release also includes ego motion, driver controls, surrounding agents, lane geometry, and work-zone context. Scenes and agents use a nuScenes-style organization.</p>
+            <p class="split-note"><strong>Train</strong> 22,540 · <strong>Validation</strong> 2,119 · <strong>Test</strong> 2,233</p>
+            <a class="text-link" href="https://huggingface.co/datasets/shuoz/WZDrive/blob/main/preview/preview_manifest.json">Preview provenance</a>
+          </div>
+          <div class="scene-viewer" data-scene-viewer>
+            <div class="view-switcher" role="group" aria-label="Choose a recorded view" hidden>
+              <button type="button" data-view="front" aria-controls="view-front" aria-pressed="true">Front</button>
+              <button type="button" data-view="left" aria-controls="view-left" aria-pressed="false">Left</button>
+              <button type="button" data-view="right" aria-controls="view-right" aria-pressed="false">Right</button>
+              <button type="button" data-view="rear" aria-controls="view-rear" aria-pressed="false">Rear</button>
+              <button type="button" data-view="segmentation" aria-controls="view-segmentation" aria-pressed="false">Segmentation</button>
+              <button type="button" data-view="ui" aria-controls="view-ui" aria-pressed="false">Merged UI</button>
+            </div>
+            <div class="scene-views">
+              <figure id="view-front" data-panel="front"><img src="assets/front.png" loading="lazy" width="640" height="360" alt="Simulated road and traffic ahead of the car"><figcaption>Front camera</figcaption></figure>
+              <figure id="view-left" data-panel="left"><img src="assets/left.png" loading="lazy" width="640" height="360" alt="Simulated street along the left side of the car"><figcaption>Left camera</figcaption></figure>
+              <figure id="view-right" data-panel="right"><img src="assets/right.png" loading="lazy" width="640" height="360" alt="Simulated street along the right side of the car"><figcaption>Right camera</figcaption></figure>
+              <figure id="view-rear" data-panel="rear"><img src="assets/back.png" loading="lazy" width="640" height="360" alt="Simulated road behind the car"><figcaption>Rear camera</figcaption></figure>
+              <figure id="view-segmentation" data-panel="segmentation"><img src="assets/segmentation_color.png" loading="lazy" width="384" height="216" alt="Color segmentation of the road and surroundings"><figcaption>Color segmentation</figcaption></figure>
+              <figure id="view-ui" data-panel="ui"><img src="assets/merged_ui.jpg" loading="lazy" width="384" height="216" alt="Driving UI with a rear-view inset and a green gaze marker"><figcaption>Merged driving UI with gaze</figcaption></figure>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section results wrap" id="results" aria-labelledby="results-title">
+      <header class="section-head">
+        <div>
+          <h2 id="results-title">Results</h2>
+          <p class="lead">Two seconds of observed driving are used to predict five seconds of future motion at 5 Hz. Errors are in meters. Lower is better.</p>
+        </div>
+        <a class="button light" href="https://huggingface.co/shuoz/WZDrive-checkpoints">Browse checkpoints</a>
+      </header>
 
       <div class="table-block">
-        <h3>Rule-based &amp; time-series baselines</h3>
-        <div class="table-scroll" role="region" aria-label="Rule-based and time-series baseline comparison" tabindex="0">
+        <h3 id="table-1">Table 1 · Rule-based and time-series baselines <span>K = 1</span></h3>
+        <div class="table-scroll" role="region" aria-labelledby="table-1" tabindex="0">
           <table class="baseline-table">
-            <thead>
-              <tr><th scope="col">Model</th><th scope="col">Features</th><th scope="col">ADE (m) ↓</th><th scope="col">FDE (m) ↓</th></tr>
-            </thead>
+            <thead><tr><th scope="col">Model</th><th scope="col">Features</th><th scope="col">ADE (m)</th><th scope="col">FDE (m)</th></tr></thead>
             <tbody>
               <tr><th scope="row">Stay</th><td>Ego</td><td>21.635</td><td>42.053</td></tr>
               <tr><th scope="row">CV</th><td>Ego</td><td>7.237</td><td>16.896</td></tr>
-              <tr class="group-start"><th scope="row">LSTM</th><td>Ego + control + WZ</td><td>2.988</td><td>7.513</td></tr>
+              <tr><th scope="row">LSTM</th><td>Ego + control + WZ</td><td>2.988</td><td>7.513</td></tr>
               <tr><th scope="row">Transformer</th><td>Ego + control + WZ</td><td>2.876</td><td><strong>7.284</strong></td></tr>
               <tr><th scope="row">GRU</th><td>Ego + control + WZ + lane</td><td><strong>2.860</strong></td><td>7.320</td></tr>
             </tbody>
           </table>
         </div>
-        <p class="table-note">One predicted trajectory (K = 1). WZ denotes work-zone context.</p>
+        <p class="table-note">WZ stands for work-zone context. ADE averages displacement error over the prediction horizon. FDE measures displacement error at the final point.</p>
       </div>
 
       <div class="table-block">
-        <h3>SOTA baselines</h3>
-        <div class="table-scroll" role="region" aria-label="State-of-the-art six-trajectory baseline comparison" tabindex="0">
-          <table class="sota-table">
+        <h3 id="table-2">Table 2 · Six-trajectory benchmark <span>K = 6</span></h3>
+        <div class="table-scroll" role="region" aria-labelledby="table-2" tabindex="0">
+          <table class="benchmark-table">
             <thead>
-              <tr><th rowspan="2" scope="col">Model</th><th colspan="2" scope="colgroup">Without WZ</th><th colspan="2" scope="colgroup">With WZ</th></tr>
-              <tr><th scope="col">minADE<sub>6</sub> ↓</th><th scope="col">minFDE<sub>6</sub> ↓</th><th scope="col">minADE<sub>6</sub> ↓</th><th scope="col">minFDE<sub>6</sub> ↓</th></tr>
+              <tr><th scope="col" rowspan="2">Model</th><th scope="colgroup" colspan="2">Without WZ</th><th scope="colgroup" colspan="2">With WZ</th></tr>
+              <tr><th scope="col">minADE<sub>6</sub></th><th scope="col">minFDE<sub>6</sub></th><th scope="col">minADE<sub>6</sub></th><th scope="col">minFDE<sub>6</sub></th></tr>
             </thead>
             <tbody>
-              <tr><th scope="row">PGP (2021)</th><td>1.286</td><td>2.749</td><td><span class="metric-value">1.260</span><span class="metric-change">↓2.02%</span></td><td><span class="metric-value">2.742</span><span class="metric-change">↓0.25%</span></td></tr>
-              <tr><th scope="row">MTR (2022)</th><td>1.317</td><td>2.660</td><td><span class="metric-value">1.299</span><span class="metric-change">↓1.37%</span></td><td><span class="metric-value">2.567</span><span class="metric-change">↓3.50%</span></td></tr>
-              <tr><th scope="row">Forecast-MAE (2023)</th><td>1.373</td><td>2.650</td><td><span class="metric-value">1.264</span><span class="metric-change">↓7.94%</span></td><td><span class="metric-value">2.475</span><span class="metric-change">↓6.60%</span></td></tr>
-              <tr><th scope="row">LAFormer (2024)</th><td>1.204</td><td>2.662</td><td><span class="metric-value">1.179</span><span class="metric-change">↓2.08%</span></td><td><span class="metric-value">2.550</span><span class="metric-change">↓4.21%</span></td></tr>
-              <tr><th scope="row">DeMo (2024)</th><td>1.514</td><td>2.436</td><td><span class="metric-value">1.281</span><span class="metric-change">↓15.39%</span></td><td><span class="metric-value">2.462</span><span class="metric-change">↑1.07%</span></td></tr>
-              <tr><th scope="row">RouteFormer (2025)</th><td>2.106</td><td>4.023</td><td><span class="metric-value">2.050</span><span class="metric-change">↓2.65%</span></td><td><span class="metric-value">3.847</span><span class="metric-change">↓4.38%</span></td></tr>
-              <tr class="group-start"><th scope="row">MM-GRU (ours)<sup>†</sup></th><td>1.234</td><td>2.682</td><td><span class="metric-value">1.124</span><span class="metric-change">↓8.91%</span></td><td><span class="metric-value">2.242</span><span class="metric-change">↓16.41%</span></td></tr>
-              <tr><th scope="row">WZDrive (ours)<sup>*</sup></th><td>—</td><td>—</td><td><strong class="metric-value">1.094 ± 0.022</strong><span class="metric-change">↓2.67%</span></td><td><strong class="metric-value">2.115 ± 0.082</strong><span class="metric-change">↓5.66%</span></td></tr>
+              <tr><th scope="row">PGP (2021)</th><td>1.286</td><td>2.749</td><td>1.260 <small class="delta">−2.02%</small></td><td>2.742 <small class="delta">−0.25%</small></td></tr>
+              <tr><th scope="row">MTR (2022)</th><td>1.317</td><td>2.660</td><td>1.299 <small class="delta">−1.37%</small></td><td>2.567 <small class="delta">−3.50%</small></td></tr>
+              <tr><th scope="row">Forecast-MAE (2023)</th><td>1.373</td><td>2.650</td><td>1.264 <small class="delta">−7.94%</small></td><td>2.475 <small class="delta">−6.60%</small></td></tr>
+              <tr><th scope="row">LAformer (2024)</th><td>1.204</td><td>2.662</td><td>1.179 <small class="delta">−2.08%</small></td><td>2.550 <small class="delta">−4.21%</small></td></tr>
+              <tr><th scope="row">DeMo (2024)</th><td>1.514</td><td>2.436</td><td>1.281 <small class="delta">−15.39%</small></td><td>2.462 <small class="delta increase">+1.07%</small></td></tr>
+              <tr><th scope="row">RouteFormer (2025)</th><td>2.106</td><td>4.023</td><td>2.050 <small class="delta">−2.65%</small></td><td>3.847 <small class="delta">−4.38%</small></td></tr>
+              <tr><th scope="row">MM-GRU (ours)</th><td>1.234</td><td>2.682</td><td>1.124 <small class="delta">−8.91%</small></td><td>2.242 <small class="delta">−16.41%</small></td></tr>
+              <tr class="ours"><th scope="row">WZDrive (ours)</th><td>—</td><td>—</td><td><strong>1.094 ± 0.022</strong></td><td><strong>2.115 ± 0.082</strong></td></tr>
             </tbody>
           </table>
         </div>
-        <p class="table-note">Six predicted trajectories (K = 6). With WZ includes temporary work-zone geometry and static worker-position context; Without WZ omits those inputs. WZDrive values are mean ± SD across three seeds.</p>
-        <p class="table-note">For each model from PGP through MM-GRU, percentages compare With WZ against that model's Without WZ result. WZDrive<sup>*</sup> compares with MM-GRU with WZ. ↓ means lower error; ↑ means higher error.</p>
-        <div class="model-footnotes" aria-label="Explanation of the two models developed in this work">
-          <p><sup>†</sup> <strong>MM-GRU</strong> is our best-performing GRU variant among the multimodal input combinations we tested. It predicts six trajectories using ego motion, driver controls, surrounding agents, lane geometry, and work-zone context.</p>
-          <p><sup>*</sup> <strong>WZDrive</strong> is our final model, using modality-specific fusion, staged training, direct six-path decoding, and temporal calibration. Only its work-zone-aware configuration is reported here.</p>
-        </div>
+        <p class="table-note">With WZ includes temporary work-zone geometry and static worker positions. Percentages compare each model’s With WZ result with its Without WZ result. minADE<sub>6</sub> and minFDE<sub>6</sub> take the best error among six predictions. WZDrive values report the mean ± standard deviation across three seeds.</p>
+        <p class="table-note">The paper reports that WZDrive reduces minADE<sub>6</sub> by 7.18% compared with LAformer with work-zone context, and reduces minFDE<sub>6</sub> by 13.18% compared with DeMo without work-zone context.</p>
       </div>
     </section>
-  </main>
 
-  <footer><span>WZDrive</span><a href="#top">Back to top ↑</a></footer>
+    <section class="section extras" aria-labelledby="extras-title">
+      <div class="wrap">
+        <h2 id="extras-title">Explore the release</h2>
+        <div class="extra-links">
+          <a class="button light" href="https://github.com/shuo9898-zs/WZDrive/blob/main/docs/REPRODUCIBILITY.md">Reproduction guide</a>
+          <a class="button light" href="https://github.com/shuo9898-zs/WZDrive/blob/main/.agents/skills/wzdrive/SKILL.md">Agent skill</a>
+          <a class="button light" href="https://huggingface.co/datasets/shuoz/WZDrive/blob/main/tools/docker/README.md">Docker download tools</a>
+        </div>
+        <details class="walkthrough">
+          <summary>Full project walkthrough <span>1:22</span></summary>
+          <video controls playsinline preload="none" width="1280" height="720" poster="assets/poster.jpg" aria-label="Full WZDrive project walkthrough, 82 seconds, silent">
+            <source src="assets/demo-web.mp4" type="video/mp4">
+          </video>
+        </details>
+      </div>
+    </section>
+
+    <section class="section citation wrap" id="cite" aria-labelledby="cite-title">
+      <div class="citation-head">
+        <h2 id="cite-title">Cite WZDrive</h2>
+        <button class="button light" type="button" data-copy-bibtex hidden>Copy BibTeX</button>
+      </div>
+      <pre id="bibtex" tabindex="0"><code>@article{zhang2026wzdrive,
+  title   = {Trajectory Prediction for Autonomous Driving in Road Construction Zones Using Human-in-the-Loop Driving Data},
+  author  = {Zhang, Shuo and Sunesh, Aman and Ergan, Semiha and Ozbay, Kaan},
+  journal = {arXiv preprint arXiv:2610.12747},
+  year    = {2026},
+  doi     = {10.48550/arXiv.2610.12747}
+}</code></pre>
+      <span class="copy-status" role="status"></span>
+    </section>
+  </main>
+  <footer class="wrap site-footer"><span>WZDrive · New York University</span><a href="#top">Back to top</a></footer>
 </body>
 </html>
